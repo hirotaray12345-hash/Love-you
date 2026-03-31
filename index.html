@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>💖 Will You Be My Girlfriend? | Sweet Confession</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe6f0 0%, #ffd9e8 25%, #ffcce0 50%, #f5c0db 75%, #e6bee8 100%);
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ========== BACKGROUND SUPER MERIAH ========== */
+.bg-sparkle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Bintang jatuh */
+.shooting-star {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    height: 2px;
+    background: linear-gradient(135deg, #fff, #ffd966);
+    border-radius: 50%;
+    animation: shootStar linear forwards;
+}
+@keyframes shootStar {
+    0% { transform: translateX(0) translateY(0); opacity: 1; width: 2px; }
+    70% { opacity: 0.8; }
+    100% { transform: translateX(300px) translateY(200px); opacity: 0; width: 0px; }
+}
+
+/* Glitter effect */
+.glitter {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: gold;
+    border-radius: 50%;
+    animation: glitterFade 1.5s ease-out forwards;
+}
+@keyframes glitterFade {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+}
+
+/* Floating hearts */
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 1;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; bottom: -30px; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; bottom: 100%; }
+}
+
+/* Confetti burst */
+.confetti-burst {
+    position: fixed;
+    pointer-events: none;
+    animation: confettiFall 3s ease-out forwards;
+    z-index: 100;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========== CARD UTAMA ========== */
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    border-radius: 56px;
+    padding: 45px 35px;
+    max-width: 550px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.6);
+    z-index: 10;
+    animation: cardGlow 3s ease-in-out infinite;
+    position: relative;
+}
+@keyframes cardGlow {
+    0%, 100% { box-shadow: 0 30px 50px rgba(255,100,150,0.2); }
+    50% { box-shadow: 0 40px 70px rgba(255,100,150,0.4), 0 0 0 2px rgba(255,200,220,0.8); }
+}
+
+.card::before {
+    content: '✨';
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-size: 30px;
+    animation: spinGlow 3s infinite;
+}
+.card::after {
+    content: '✨';
+    position: absolute;
+    bottom: -15px;
+    right: 20px;
+    font-size: 30px;
+    animation: spinGlow 3s infinite reverse;
+}
+@keyframes spinGlow {
+    0%, 100% { transform: rotate(0deg) scale(1); opacity: 0.6; }
+    50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+}
+
+h1 {
+    font-size: 2.3rem;
+    background: linear-gradient(135deg, #e85d8f, #ff85a1, #b93e6b);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+    animation: titlePulse 2s ease-in-out infinite;
+}
+@keyframes titlePulse {
+    0%, 100% { text-shadow: 0 0 5px rgba(232,93,143,0.3); }
+    50% { text-shadow: 0 0 20px rgba(232,93,143,0.6); }
+}
+
+.sub {
+    color: #b97c8e;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.animals {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 25px 0 30px;
+}
+.animal {
+    font-size: 100px;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.15));
+    animation: animalBounce 2s infinite ease;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.animal:hover {
+    transform: scale(1.1);
+}
+@keyframes animalBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 25px 0 15px;
+    position: relative;
+    min-height: 80px;
+}
+button {
+    border: none;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1.25rem;
+    padding: 14px 38px;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.btn-yes {
+    background: linear-gradient(135deg, #ff8ab3, #ff5f8e);
+    color: white;
+    box-shadow: 0 8px 20px rgba(255, 95, 142, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+.btn-yes::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shine 3s infinite;
+}
+@keyframes shine {
+    0% { left: -100%; }
+    20% { left: 100%; }
+    100% { left: 100%; }
+}
+.btn-yes:active {
+    transform: scale(0.96);
+}
+.btn-no {
+    background: #ffe0e0;
+    color: #b97c8c;
+    border: 1px solid #ffc0c0;
+}
+.btn-no:hover {
+    background: #ffd0d0;
+}
+
+/* ========== RESULT SCREEN ========== */
+.result {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #fff5f0, #fff0f5);
+    border-radius: 40px;
+    padding: 30px 25px;
+    display: none;
+    position: relative;
+    overflow: hidden;
+}
+.result.show {
+    display: block;
+    animation: resultPop 0.6s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+@keyframes resultPop {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.result h2 {
+    font-size: 2.5rem;
+    color: #ff5f8e;
+    margin-bottom: 15px;
+    animation: heartbeat 0.8s infinite;
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+.result p {
+    color: #b97c8e;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+.result .promise {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #ff85a1;
+    font-style: italic;
+}
+.sparkle-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    animation: ringRotate 4s linear infinite;
+}
+@keyframes ringRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 550px) {
+    .card { padding: 30px 20px; }
+    h1 { font-size: 1.7rem; }
+    .animal { font-size: 75px; }
+    button { font-size: 1rem; padding: 10px 28px; }
+    .result h2 { font-size: 1.8rem; }
+    .result p { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-sparkle" id="bgSparkle"></div>
+<div id="heartsContainer"></div>
+
+<div class="card" id="card">
+    <h1>💖 Will you be my Girlfriend?</h1>
+    <div class="sub">✨ a little message from my heart to yours ✨</div>
+
+    <div class="animals" id="animals">
+        <div class="animal" id="animal1">🐱💕</div>
+        <div class="animal" id="animal2">🐰💖</div>
+    </div>
+
+    <div class="buttons" id="buttonGroup">
+        <button class="btn-yes" id="yesBtn">Yes 😍</button>
+        <button class="btn-no" id="noBtn">No 😢</button>
+    </div>
+
+    <div class="result" id="result">
+        <div class="sparkle-ring" id="ring"></div>
+        <h2>YAYYY ❤️</h2>
+        <p id="messageLine1"></p>
+        <p id="messageLine2"></p>
+        <div class="promise" id="promiseText"></div>
+    </div>
+</div>
+
+<script>
+// ========== BACKGROUND MERIAH ==========
+// Bintang jatuh
+function createShootingStar() {
+    const star = document.createElement('div');
+    star.className = 'shooting-star';
+    star.style.left = Math.random() * 80 + 10 + '%';
+    star.style.top = Math.random() * 50 + '%';
+    star.style.animationDuration = 0.8 + Math.random() * 1.2 + 's';
+    document.getElementById('bgSparkle').appendChild(star);
+    setTimeout(() => star.remove(), 1500);
+}
+setInterval(createShootingStar, 3000);
+
+// Glitter effect
+function createGlitter() {
+    const glitter = document.createElement('div');
+    glitter.className = 'glitter';
+    glitter.style.left = Math.random() * 100 + '%';
+    glitter.style.top = Math.random() * 100 + '%';
+    glitter.style.background = `hsl(${Math.random() * 60 + 40}, 100%, 65%)`;
+    document.getElementById('bgSparkle').appendChild(glitter);
+    setTimeout(() => glitter.remove(), 1500);
+}
+setInterval(createGlitter, 400);
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = ['❤️', '💖', '💗', '💕', '💞', '💘', '💝'][Math.floor(Math.random() * 7)];
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = 16 + Math.random() * 30 + 'px';
+    heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+    document.getElementById('heartsContainer').appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 350);
+
+// Confetti burst
+function createConfettiBurst(x, y) {
+    const colors = ['#ff85a1', '#ffb347', '#c9a9e9', '#85d1ff', '#ff4d79', '#ffe066', '#ffaacc'];
+    for (let i = 0; i < 80; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti-burst';
+        conf.style.left = (x || window.innerWidth/2) + (Math.random() - 0.5) * 150 + 'px';
+        conf.style.top = (y || window.innerHeight/2) + (Math.random() - 0.5) * 100 + 'px';
+        conf.style.width = 6 + Math.random() * 12 + 'px';
+        conf.style.height = 6 + Math.random() * 12 + 'px';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        conf.style.animationDuration = 1 + Math.random() * 2 + 's';
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+
+// ========== INTERAKSI TOMBOL ==========
+let noClickCount = 0;
+let yesScale = 1;
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const resultDiv = document.getElementById('result');
+const messageLine1 = document.getElementById('messageLine1');
+const messageLine2 = document.getElementById('messageLine2');
+const promiseText = document.getElementById('promiseText');
+const animals = document.querySelectorAll('.animal');
+
+// Animasi hewan senang
+function animalsHappy() {
+    animals.forEach(animal => {
+        animal.style.animation = 'none';
+        animal.style.transform = 'scale(1.2)';
+        setTimeout(() => {
+            animal.style.animation = 'animalBounce 2s infinite ease';
+            animal.style.transform = 'scale(1)';
+        }, 300);
+    });
+}
+
+// Tambah hati di sekitar hewan
+function heartsAroundAnimal() {
+    animals.forEach(animal => {
+        const rect = animal.getBoundingClientRect();
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = rect.left + 30 + (Math.random() - 0.5) * 40 + 'px';
+                heart.style.top = rect.top + 30 + (Math.random() - 0.5) * 40 + 'px';
+                heart.style.fontSize = 18 + Math.random() * 20 + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '999';
+                heart.style.animation = 'floatUp 1s forwards';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }, i * 80);
+        }
+    });
+}
+
+// Tombol NO kabur
+noBtn.addEventListener('mouseenter', () => {
+    if (resultDiv.classList.contains('show')) return;
+    noClickCount++;
+    
+    const groupRect = document.getElementById('buttonGroup').getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = (groupRect.width - btnRect.width) * 0.7;
+    const maxY = (groupRect.height - btnRect.height) * 0.6;
+    const speed = Math.min(1 + noClickCount * 0.12, 2.5);
+    const randomX = (Math.random() - 0.5) * maxX * 1.8 * speed;
+    const randomY = (Math.random() - 0.5) * maxY * 1.5 * speed;
+    noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    noBtn.style.transition = 'transform 0.1s ease-out';
+    
+    yesScale += 0.08;
+    if (yesScale > 2.6) yesScale = 2.6;
+    yesBtn.style.transform = `scale(${yesScale})`;
+    
+    animals.forEach(animal => {
+        animal.style.animation = 'none';
+        animal.style.transform = 'rotate(8deg) scale(0.92)';
+        setTimeout(() => {
+            animal.style.animation = 'animalBounce 2s infinite ease';
+            animal.style.transform = 'scale(1)';
+        }, 250);
+    });
+});
+
+noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    noBtn.dispatchEvent(new Event('mouseenter'));
+});
+
+// ========== YES CLICK - SUPER SWEET ==========
+yesBtn.addEventListener('click', (e) => {
+    if (resultDiv.classList.contains('show')) return;
+    
+    // Confetti besar-besaran
+    createConfettiBurst(e.clientX, e.clientY);
+    setTimeout(() => createConfettiBurst(), 200);
+    setTimeout(() => createConfettiBurst(), 400);
+    setTimeout(() => createConfettiBurst(), 600);
+    
+    // Sembunyikan tombol dan judul
+    document.querySelector('.buttons').style.display = 'none';
+    document.querySelector('.sub').style.display = 'none';
+    document.querySelector('h1').style.display = 'none';
+    document.querySelector('.animals').style.opacity = '0.5';
+    
+    // Tampilkan result
+    resultDiv.classList.add('show');
+    
+    // Tambah ring sparkle
+    const ring = document.getElementById('ring');
+    for (let i = 0; i < 12; i++) {
+        const spark = document.createElement('span');
+        spark.innerHTML = '✨';
+        spark.style.position = 'absolute';
+        spark.style.left = '50%';
+        spark.style.top = '50%';
+        spark.style.fontSize = '20px';
+        spark.style.transformOrigin = '0 0';
+        spark.style.transform = `rotate(${i * 30}deg) translateX(80px)`;
+        spark.style.animation = 'ringRotate 2s linear infinite';
+        ring.appendChild(spark);
+    }
+    
+    // Teks super sweet dengan efek typing
+    const texts = [
+        "You just made me the happiest person in the world 😍💖",
+        "My heart is dancing with joy right now! 🥰✨",
+        "I promise to cherish you, love you, and always make you smile 💕",
+        "Every day with you will be a beautiful adventure 🌸💫"
+    ];
+    
+    let line1 = texts[0];
+    let line2 = texts[1];
+    let promise = texts[2] + " " + texts[3];
+    
+    let i1 = 0, i2 = 0, i3 = 0;
+    messageLine1.innerHTML = '';
+    messageLine2.innerHTML = '';
+    promiseText.innerHTML = '';
+    
+    function typeLine1() {
+        if (i1 < line1.length) {
+            messageLine1.innerHTML += line1.charAt(i1);
+            i1++;
+            setTimeout(typeLine1, 45);
+        } else {
+            setTimeout(typeLine2, 200);
+        }
+    }
+    
+    function typeLine2() {
+        if (i2 < line2.length) {
+            messageLine2.innerHTML += line2.charAt(i2);
+            i2++;
+            setTimeout(typeLine2, 45);
+        } else {
+            setTimeout(typePromise, 300);
+        }
+    }
+    
+    function typePromise() {
+        if (i3 < promise.length) {
+            promiseText.innerHTML += promise.charAt(i3);
+            i3++;
+            setTimeout(typePromise, 35);
+        }
+    }
+    
+    typeLine1();
+    
+    // Hati jatuh massal
+    for (let i = 0; i < 100; i++) {
+        setTimeout(() => createHeart(), i * 40);
+    }
+    
+    // Getar
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 300]);
+    
+    // Hewan senang
+    animalsHappy();
+    heartsAroundAnimal();
+    
+    // Animasi hewan ekstra
+    setTimeout(() => {
+        animals.forEach(animal => {
+            animal.style.animation = 'none';
+            animal.style.transform = 'scale(1.15) rotate(5deg)';
+            setTimeout(() => {
+                animal.style.animation = 'animalBounce 2s infinite ease';
+                animal.style.transform = 'scale(1)';
+            }, 500);
+        });
+    }, 1000);
+});
+
+// Hover YES tambah efek
+yesBtn.addEventListener('mouseenter', () => {
+    if (!resultDiv.classList.contains('show')) {
+        animals.forEach(animal => {
+            animal.style.transform = 'scale(1.05)';
+            setTimeout(() => animal.style.transform = 'scale(1)', 200);
+        });
+        heartsAroundAnimal();
+    }
+});
+</script>
+</body>
+  </html>
